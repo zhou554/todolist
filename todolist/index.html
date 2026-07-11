@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办清单</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="app">
+    <div id="list-view">
+    <header class="header">
+      <div class="header-icon" aria-hidden="true">✦</div>
+      <h1>待办清单</h1>
+      <p class="subtitle">记录今天要做的事，一件一件完成</p>
+    </header>
+
+    <form class="input-form" id="todo-form">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="添加新任务…"
+        autocomplete="off"
+        maxlength="200"
+        aria-label="新任务内容"
+      >
+      <div class="deadline-field" id="deadline-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M2 6.5h12M5.5 1.5v2M10.5 1.5v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <select id="todo-deadline-year" aria-label="截止年份"></select>
+        <span class="deadline-sep" aria-hidden="true">/</span>
+        <input
+          type="text"
+          id="todo-deadline-md"
+          placeholder="月/日"
+          inputmode="numeric"
+          maxlength="5"
+          autocomplete="off"
+          aria-label="截止月日"
+        >
+      </div>
+      <button type="submit" aria-label="添加任务">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="任务筛选">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">进行中</button>
+          <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">已完成</button>
+        </div>
+        <span class="count" id="todo-count">0 项待办</span>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">☁</div>
+        <p>还没有任务</p>
+        <span>在上方输入框添加你的第一条待办吧</span>
+      </div>
+
+      <footer class="panel-footer" id="panel-footer" hidden>
+        <button class="clear-btn" id="clear-completed">清除已完成</button>
+      </footer>
+    </section>
+    </div>
+
+    <section class="detail-view" id="detail-view" hidden>
+      <button class="back-btn" id="detail-back" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        返回
+      </button>
+
+      <header class="detail-header">
+        <h2 id="detail-title"></h2>
+        <p class="detail-meta" id="detail-meta"></p>
+      </header>
+
+      <form class="subtask-form" id="subtask-form">
+        <input
+          type="text"
+          id="subtask-input"
+          placeholder="添加子任务…"
+          autocomplete="off"
+          maxlength="200"
+          aria-label="子任务内容"
+        >
+        <button type="submit" aria-label="添加子任务">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="detail-panel">
+        <div class="detail-toolbar">
+          <span class="detail-progress" id="detail-progress">0/0 已完成</span>
+        </div>
+        <ul class="subtask-list" id="subtask-list"></ul>
+        <div class="subtask-empty" id="subtask-empty">
+          <p>还没有子任务</p>
+          <span>拆解任务，一步一步完成</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
